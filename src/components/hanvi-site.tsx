@@ -2340,7 +2340,7 @@ export function HanviSite() {
                       onChange={handleNameChange}
                       onBlur={handleBlur}
                       placeholder="Your full name (letters only)"
-                      className={`h-8.5 sm:h-9 rounded-lg bg-brand-cream text-xs text-foreground placeholder:text-muted-foreground transition-all duration-300 ${formErrors.name
+                      className={`h-10 sm:h-9 rounded-lg bg-brand-cream text-base md:text-xs text-foreground placeholder:text-xs placeholder:text-muted-foreground transition-all duration-300 ${formErrors.name
                         ? "border-red-500 bg-red-50/20 focus:border-red-500 focus:ring-red-500/20 shadow-[0_0_8px_rgba(239,68,68,0.2)]"
                         : "border-border focus:border-brand-orange focus:ring-brand-orange/20 focus:shadow-[0_0_12px_rgba(255,106,0,0.18)]"
                         }`}
@@ -2364,7 +2364,7 @@ export function HanviSite() {
                       onChange={handleInputChange}
                       onBlur={handleBlur}
                       placeholder="you@example.com"
-                      className={`h-8.5 sm:h-9 rounded-lg bg-brand-cream text-xs text-foreground placeholder:text-muted-foreground transition-all duration-300 ${formErrors.email
+                      className={`h-10 sm:h-9 rounded-lg bg-brand-cream text-base md:text-xs text-foreground placeholder:text-xs placeholder:text-muted-foreground transition-all duration-300 ${formErrors.email
                         ? "border-red-500 bg-red-50/20 focus:border-red-500 focus:ring-red-500/20 shadow-[0_0_8px_rgba(239,68,68,0.2)]"
                         : "border-border focus:border-brand-orange focus:ring-brand-orange/20 focus:shadow-[0_0_12px_rgba(255,106,0,0.18)]"
                         }`}
@@ -2397,7 +2397,7 @@ export function HanviSite() {
                       onChange={handlePhoneChange}
                       onBlur={handleBlur}
                       placeholder="10-digit mobile number"
-                      className={`h-8.5 sm:h-9 rounded-lg bg-brand-cream text-xs text-foreground placeholder:text-muted-foreground transition-all duration-300 ${formErrors.phone
+                      className={`h-10 sm:h-9 rounded-lg bg-brand-cream text-base md:text-xs text-foreground placeholder:text-xs placeholder:text-muted-foreground transition-all duration-300 ${formErrors.phone
                         ? "border-red-500 bg-red-50/20 focus:border-red-500 focus:ring-red-500/20 shadow-[0_0_8px_rgba(239,68,68,0.2)]"
                         : "border-border focus:border-brand-orange focus:ring-brand-orange/20 focus:shadow-[0_0_12px_rgba(255,106,0,0.18)]"
                         }`}
@@ -2419,7 +2419,7 @@ export function HanviSite() {
                       onChange={handleInputChange}
                       onBlur={handleBlur}
                       placeholder="How can we help?"
-                      className={`h-8.5 sm:h-9 rounded-lg bg-brand-cream text-xs text-foreground placeholder:text-muted-foreground transition-all duration-300 ${formErrors.subject
+                      className={`h-10 sm:h-9 rounded-lg bg-brand-cream text-base md:text-xs text-foreground placeholder:text-xs placeholder:text-muted-foreground transition-all duration-300 ${formErrors.subject
                         ? "border-red-500 bg-red-50/20 focus:border-red-500 focus:ring-red-500/20 shadow-[0_0_8px_rgba(239,68,68,0.2)]"
                         : "border-border focus:border-brand-orange focus:ring-brand-orange/20 focus:shadow-[0_0_12px_rgba(255,106,0,0.18)]"
                         }`}
@@ -2442,7 +2442,7 @@ export function HanviSite() {
                     onChange={handleInputChange}
                     onBlur={handleBlur}
                     placeholder="Tell us a little about your project or enquiry (min 10 characters)"
-                    className={`min-h-18 sm:min-h-20 resize-y rounded-lg bg-brand-cream text-xs text-foreground placeholder:text-muted-foreground transition-all duration-300 ${formErrors.message
+                    className={`min-h-20 sm:min-h-20 resize-y rounded-lg bg-brand-cream text-base md:text-xs text-foreground placeholder:text-xs placeholder:text-muted-foreground transition-all duration-300 ${formErrors.message
                       ? "border-red-500 bg-red-50/20 focus:border-red-500 focus:ring-red-500/20 shadow-[0_0_8px_rgba(239,68,68,0.2)]"
                       : "border-border focus:border-brand-orange focus:ring-brand-orange/20 focus:shadow-[0_0_12px_rgba(255,106,0,0.18)]"
                       }`}
