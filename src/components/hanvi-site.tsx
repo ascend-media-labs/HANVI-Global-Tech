@@ -51,6 +51,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ServiceDetailPage, type ServiceDetailItem } from "./service-detail-page";
+import { applyPageSeo, initGoogleAnalytics, PAGE_SEO, SERVICE_SEO } from "@/lib/seo";
 import aboutBuilding from "@/assets/about-building.jpg";
 import collaborationImage from "@/assets/hero-collaboration.webp";
 import globalImage from "@/assets/hero-global.webp";
@@ -1096,7 +1097,13 @@ export function HanviSite() {
     }
 
     if (typeof window !== "undefined") {
-      window.history.pushState(null, "", `#${targetSection}`);
+      const nextPath =
+        sectionId === "home"
+          ? "/"
+          : sectionId === "why-us"
+            ? "/why-us"
+            : `/${targetSection}`;
+      window.history.pushState(null, "", nextPath);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
@@ -1118,16 +1125,73 @@ export function HanviSite() {
       setMenuOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (typeof window !== "undefined") {
-        window.history.pushState(null, "", `#service-${targetService.id}`);
+        window.history.pushState(null, "", `/services/${targetService.id}`);
       }
     }
   }
 
-  // Handle URL hash changes & direct page load deep linking
+  // Initialize Google Analytics once on mount
+  useEffect(() => {
+    initGoogleAnalytics();
+  }, []);
+
+  // Dynamically update page title, meta tags, canonical URL, JSON-LD schema & GA4 page_view
+  useEffect(() => {
+    if (currentView === "service-detail" && selectedService) {
+      const serviceSeo = SERVICE_SEO[selectedService.id] || {
+        id: selectedService.id,
+        name: selectedService.title,
+        category: selectedService.category,
+        title: `${selectedService.title} | HANVI GLOBAL TECH PVT LTD`,
+        description: selectedService.details,
+        keywords: [selectedService.title, selectedService.category, "HANVI GLOBAL TECH"],
+        canonicalPath: `/services/${selectedService.id}`,
+        image: selectedService.image,
+        ogType: "product" as const,
+        standards: selectedService.standards,
+        suitableFor: selectedService.suitableFor,
+      };
+      applyPageSeo(serviceSeo, serviceSeo, selectedService.specifications);
+      return;
+    }
+
+    const isWhyUsPath =
+      typeof window !== "undefined" && window.location.pathname.replace(/\/+$/, "") === "/why-us";
+    const seoKey = isWhyUsPath ? "why-us" : activeSection;
+    const pageSeo = PAGE_SEO[seoKey] || PAGE_SEO.home;
+    applyPageSeo(pageSeo);
+  }, [currentView, selectedService, activeSection]);
+
+  // Handle clean URL paths and legacy hash URLs for deep linking
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    function parseHash() {
+    function parseRoute() {
+      const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+      if (pathname.startsWith("/services/")) {
+        const sId = pathname.replace("/services/", "");
+        const matched = services.find(
+          (s) => s.id === sId || s.title.toLowerCase().includes(sId.toLowerCase())
+        );
+        if (matched) {
+          setSelectedService(matched);
+          setCurrentView("service-detail");
+          setActiveSection("services");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+      }
+
+      const pathSection = pathname.replace(/^\//, "");
+      const validSections = ["home", "about", "services", "clients", "partners", "contact", "why-us"];
+      if (pathSection && validSections.includes(pathSection)) {
+        setCurrentView("home");
+        setSelectedService(null);
+        setActiveSection(pathSection === "why-us" ? "about" : pathSection);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
       const hash = window.location.hash.replace(/^#/, "");
       if (hash.startsWith("service-")) {
         const sId = hash.replace("service-", "");
@@ -1142,25 +1206,28 @@ export function HanviSite() {
           return;
         }
       }
-      if (hash) {
-        const validSections = ["home", "about", "services", "clients", "partners", "contact", "why-us"];
-        if (validSections.includes(hash)) {
-          setCurrentView("home");
-          setSelectedService(null);
-          setActiveSection(hash === "why-us" ? "about" : hash);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          return;
-        }
+      if (hash && validSections.includes(hash)) {
+        setCurrentView("home");
+        setSelectedService(null);
+        setActiveSection(hash === "why-us" ? "about" : hash);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (pathname === "/") {
+        setCurrentView("home");
+        setSelectedService(null);
+        setActiveSection("home");
       }
     }
 
-    parseHash();
-    window.addEventListener("hashchange", parseHash);
-    window.addEventListener("popstate", parseHash);
+    parseRoute();
+    window.addEventListener("hashchange", parseRoute);
+    window.addEventListener("popstate", parseRoute);
 
     return () => {
-      window.removeEventListener("hashchange", parseHash);
-      window.removeEventListener("popstate", parseHash);
+      window.removeEventListener("hashchange", parseRoute);
+      window.removeEventListener("popstate", parseRoute);
     };
   }, []);
 
@@ -2985,7 +3052,7 @@ export function HanviSite() {
                 ].map((item) => (
                   <li key={item.id}>
                     <a
-                      href={`#${item.id}`}
+                      href={item.id === "home" ? "/" : `/${item.id}`}
                       onClick={(e) => {
                         e.preventDefault();
                         navigateTo(item.id);
@@ -3012,7 +3079,7 @@ export function HanviSite() {
                 {services.map((service) => (
                   <li key={service.title}>
                     <a
-                      href={`#service-${service.id}`}
+                      href={`/services/${service.id}`}
                       onClick={(e) => {
                         e.preventDefault();
                         openService(service.id);
